@@ -1,6 +1,8 @@
 package main
 
 import (
+	"flag"
+	"fmt"
 	"log"
 	"os"
 	"time"
@@ -9,6 +11,8 @@ import (
 	"github.com/gopxl/beep/speaker"
 	"github.com/gopxl/beep/wav"
 )
+
+var bpmFlag = flag.Int("bpm", 120, "Set BPM")
 
 type DrumSample struct {
 	Buffer *beep.Buffer
@@ -42,6 +46,7 @@ func LoadSample(path string) (*DrumSample, error) {
 
 func main() {
 	// Make oompa-oompa noises here
+	flag.Parse()
 	bKick, err := LoadSample("samples/Kick.wav")
 	if err != nil {
 		log.Fatal(err)
@@ -69,10 +74,12 @@ func main() {
 	sampleRate := bKick.Format.SampleRate
 	speaker.Init(sampleRate, sampleRate.N(time.Second / 10))
 
+	bpm := *bpmFlag
 	i := 0
+	fmt.Printf("Playing at %d bpm...\n", bpm)
 	for {
 		select {
-		case <- time.After(time.Second / 2) :
+		case <- time.After(time.Second * 60 / time.Duration(bpm)) :
 			beatStreamers := []beep.Streamer{}
 			if kickPattern[i] {
 				beatStreamers = append(beatStreamers, bKick.Buffer.Streamer(0, bKick.Buffer.Len()))
