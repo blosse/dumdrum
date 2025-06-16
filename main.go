@@ -4,58 +4,27 @@ import (
 	"flag"
 	"fmt"
 	"log"
-	"os"
 	"time"
 
 	"github.com/gopxl/beep"
 	"github.com/gopxl/beep/speaker"
-	"github.com/gopxl/beep/wav"
+	"github.com/blosse/dumdrum/sampler"
 )
 
 var bpmFlag = flag.Int("bpm", 120, "Set BPM")
 
-type DrumSample struct {
-	Buffer *beep.Buffer
-	Format beep.Format
-	Streamer beep.Streamer
-}
-
-func LoadSample(path string) (*DrumSample, error) {
-	f, err := os.Open(path)
-	if err != nil {
-		return nil, err
-	}
-
-	streamer, format, err := wav.Decode(f)
-	if err != nil {
-		f.Close()
-		return nil, err
-	}
-	defer streamer.Close()
-
-	buffer := beep.NewBuffer(format)
-	buffer.Append(streamer)
-	
-	drumSample := DrumSample{
-		Buffer: buffer,
-		Format: format,
-	}
-
-	return &drumSample, nil
-}
-
 func main() {
 	// Make oompa-oompa noises here
 	flag.Parse()
-	bKick, err := LoadSample("samples/Kick.wav")
+	bKick, err := sampler.LoadSample("samples/Kick.wav")
 	if err != nil {
 		log.Fatal(err)
 	}
-	bSnare, err := LoadSample("samples/Snare.wav")
+	bSnare, err := sampler.LoadSample("samples/Snare.wav")
 	if err != nil {
 		log.Fatal(err)
 	}
-	bHat, err := LoadSample("samples/HiHat.wav")
+	bHat, err := sampler.LoadSample("samples/HiHat.wav")
 	if err != nil {
 		log.Fatal(err)
 	}
