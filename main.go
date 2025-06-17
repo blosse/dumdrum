@@ -6,9 +6,8 @@ import (
 	"log"
 	"time"
 
-	"github.com/gopxl/beep"
+	"github.com/blosse/dumdrum/sequencer"
 	"github.com/gopxl/beep/speaker"
-	"github.com/blosse/dumdrum/sampler"
 )
 
 var bpmFlag = flag.Int("bpm", 120, "Set BPM")
@@ -16,53 +15,49 @@ var bpmFlag = flag.Int("bpm", 120, "Set BPM")
 func main() {
 	// Make oompa-oompa noises here
 	flag.Parse()
-	bKick, err := sampler.LoadSample("samples/Kick.wav")
+	seq := sequencer.Sequencer{
+		NumSteps: 8,
+		CurrentStep: 0,
+	}
+
+	bKick, err := sequencer.LoadSample("samples/Kick.wav")
 	if err != nil {
 		log.Fatal(err)
 	}
-	bSnare, err := sampler.LoadSample("samples/Snare.wav")
+	bSnare, err := sequencer.LoadSample("samples/Snare.wav")
 	if err != nil {
 		log.Fatal(err)
 	}
-	bHat, err := sampler.LoadSample("samples/HiHat.wav")
+	bHat, err := sequencer.LoadSample("samples/HiHat.wav")
 	if err != nil {
 		log.Fatal(err)
 	}
-	kickPattern := []bool{
-		true, false, false, false,
-		true, false, false, true,
-	}
-	snarePattern := []bool{
-		false, false, true, false,
-		false, false, true, false,
-	}
-	hatPattern := []bool{
-		false, true, false, true,
-		false, true, false, false,
-	}
+
+	// Add kicks
+	seq.Add(1, bKick)
+	seq.Add(5, bKick)
+	seq.Add(8, bKick)
+
+	// Add snare
+	seq.Add(3, bSnare)
+	seq.Add(7, bSnare)
+
+	// Add hats
+	seq.Add(2, bHat)
+	seq.Add(4, bHat)
+	seq.Add(6, bHat)
+	seq.Add(8, bHat)
+
 	sampleRate := bKick.Format.SampleRate
 	speaker.Init(sampleRate, sampleRate.N(time.Second / 10))
 
 	bpm := *bpmFlag
-	i := 0
+	ticker := time.NewTicker(time.Second * 60 / time.Duration(bpm * 2)) // Two steps per beat
+	defer ticker.Stop()
 	fmt.Printf("Playing at %d bpm...\n", bpm)
-	for {
-		select {
-		case <- time.After(time.Second * 60 / time.Duration(bpm)) :
-			beatStreamers := []beep.Streamer{}
-			if kickPattern[i] {
-				beatStreamers = append(beatStreamers, bKick.Buffer.Streamer(0, bKick.Buffer.Len()))
-			}
-			if snarePattern[i] {
-				beatStreamers = append(beatStreamers, bSnare.Buffer.Streamer(0, bSnare.Buffer.Len()))
-			}
-			if hatPattern[i] {
-				beatStreamers = append(beatStreamers, bHat.Buffer.Streamer(0, bHat.Buffer.Len()))
-			}
-			beatMix := beep.Mix(beatStreamers...)
-			speaker.Play(beatMix)
-			i++
-			if i > 7 { i = 0 }
-		}
+	for range ticker.C {
+			speaker.Play(seq.GetStepSamples(seq.CurrentStep))
+			// Increment current seq step here
+			seq.UpdateStep()
 	}
 }
