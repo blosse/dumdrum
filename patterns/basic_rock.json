@@ -1,0 +1,14 @@
+{
+  "Name": "basic_rock",
+  "Length": 8,
+  "Steps": {
+    "1": { "SamplesNames": ["kick"] },
+    "3": { "SamplesNames": ["snare"] },
+    "5": { "SamplesNames": ["kick"] },
+    "7": { "SamplesNames": ["snare"] },
+    "2": { "SamplesNames": ["hat"] },
+    "4": { "SamplesNames": ["hat"] },
+    "6": { "SamplesNames": ["hat"] },
+    "8": { "SamplesNames": ["hat", "kick"] }
+  }
+}
