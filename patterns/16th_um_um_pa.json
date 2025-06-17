@@ -1,0 +1,14 @@
+{
+  "Name": "16th_um_um_pa",
+  "Length": 8,
+  "Steps": {
+    "1": { "SamplesNames": ["hat", "kick"] },
+    "2": { "SamplesNames": ["hat"] },
+    "3": { "SamplesNames": ["hat", "kick"] },
+    "4": { "SamplesNames": ["hat"] },
+    "5": { "SamplesNames": ["snare"] },
+    "6": { "SamplesNames": ["hat"] },
+    "7": { "SamplesNames": ["hat"] },
+    "8": { "SamplesNames": ["hat"] }
+  }
+}
