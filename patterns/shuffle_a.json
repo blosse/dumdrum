@@ -1,0 +1,15 @@
+{
+  "Name": "shuffle_a",
+  "Length": 24,
+  "Steps": {
+    "1": { "SamplesNames": ["Cymbal", "Kick Accent"] },
+    "5": { "SamplesNames": ["Cymbal"] },
+    "7": { "SamplesNames": ["Cymbal", "Snare Accent"] },
+    "10": { "SamplesNames": ["Kick"] },
+    "11": { "SamplesNames": ["Cymbal"] },
+    "13": { "SamplesNames": ["Cymbal", "Kick Accent"] },
+    "17": { "SamplesNames": ["HiHat", "Kick"] },
+    "19": { "SamplesNames": ["Cymbal", "Kick Accent"] },
+    "23": { "SamplesNames": ["Cymbal"] }
+  }
+}

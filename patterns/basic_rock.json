@@ -2,13 +2,13 @@
   "Name": "basic_rock",
   "Length": 8,
   "Steps": {
-    "1": { "SamplesNames": ["kick"] },
-    "3": { "SamplesNames": ["snare"] },
-    "5": { "SamplesNames": ["kick"] },
-    "7": { "SamplesNames": ["snare"] },
-    "2": { "SamplesNames": ["hat"] },
-    "4": { "SamplesNames": ["hat"] },
-    "6": { "SamplesNames": ["hat"] },
-    "8": { "SamplesNames": ["hat", "kick"] }
+    "1": { "SamplesNames": ["Kick"] },
+    "3": { "SamplesNames": ["Snare"] },
+    "5": { "SamplesNames": ["Kick"] },
+    "7": { "SamplesNames": ["Snare"] },
+    "2": { "SamplesNames": ["HiHat"] },
+    "4": { "SamplesNames": ["HiHat"] },
+    "6": { "SamplesNames": ["HiHat"] },
+    "8": { "SamplesNames": ["HiHat", "Kick"] }
   }
 }

@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/blosse/dumdrum/sequencer"
+	"github.com/blosse/dumdrum/samples"
 	"github.com/gopxl/beep/speaker"
 )
 
@@ -16,36 +17,21 @@ var patternFlag = flag.String("pattern", "basic_rock", "Select drum pattern")
 func main() {
 	// Make oompa-oompa noises here
 	flag.Parse()
-	samples := make(map[string]*sequencer.DrumSampleBuffer)
-
-	// Load samples and store in map
-	bKick, err := sequencer.LoadSample("samples/Kick.wav")
+	sampleMap, err := samples.LoadSamplePack("samples/CR78")
 	if err != nil {
-		log.Fatal(err)
+		log.Fatal("Unable to load samples", err)
 	}
-	samples["kick"] = bKick
-	bSnare, err := sequencer.LoadSample("samples/Snare.wav")
-	if err != nil {
-		log.Fatal(err)
-	}
-	samples["snare"] = bSnare
-	bHat, err := sequencer.LoadSample("samples/HiHat.wav")
-	if err != nil {
-		log.Fatal(err)
-	}
-	samples["hat"] = bHat
-
 	pattern, err := sequencer.LoadPatternFromFile("patterns/" + *patternFlag + ".json")
 	if err != nil {
 		log.Fatal(err)
 	}
-	seq := sequencer.InitSequenceFromPattern(pattern, samples)
+	seq := sequencer.InitSequenceFromPattern(pattern, sampleMap)
 
-	sampleRate := bKick.Format.SampleRate
-	speaker.Init(sampleRate, sampleRate.N(time.Second / 10))
+	sampleRate := sampleMap["Kick"].Buffer.Format().SampleRate
+	speaker.Init(sampleRate, sampleRate.N(time.Second / 20))
 
 	bpm := *bpmFlag
-	ticker := time.NewTicker(time.Second * 60 / time.Duration(bpm * 2)) // Two steps per beat
+	ticker := time.NewTicker(time.Second * 60 / time.Duration(bpm * 4)) // Two steps per beat
 	defer ticker.Stop()
 	fmt.Printf("Playing at %d bpm...\n", bpm)
 	for range ticker.C {

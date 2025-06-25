@@ -8,7 +8,6 @@ import (
 	"strconv"
 
 	"github.com/gopxl/beep"
-	"github.com/gopxl/beep/wav"
 )
 
 type DrumSampleBuffer struct {
@@ -92,7 +91,6 @@ func (s *Sequencer) GetStepSamples(step int) beep.Streamer {
 		stream = append(stream, s.Buffer.Streamer(0, s.Buffer.Len()))
 	}
 	return beep.Mix(stream...)
-
 }
 
 // Preset patterns
@@ -114,28 +112,4 @@ func LoadPatternFromFile(filename string) (Pattern, error) {
 	err = json.Unmarshal(data, &pattern)
 	fmt.Printf("Loaded Pattern: %+v\n", pattern)
 	return pattern, err
-}
-
-func LoadSample(path string) (*DrumSampleBuffer, error) {
-	f, err := os.Open(path)
-	if err != nil {
-		return nil, err
-	}
-
-	streamer, format, err := wav.Decode(f)
-	if err != nil {
-		f.Close()
-		return nil, err
-	}
-	defer streamer.Close()
-
-	buffer := beep.NewBuffer(format)
-	buffer.Append(streamer)
-
-	drumSample := DrumSampleBuffer{
-		Buffer: buffer,
-		Format: format,
-	}
-
-	return &drumSample, nil
 }
