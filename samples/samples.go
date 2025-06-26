@@ -21,7 +21,6 @@ func LoadSamplePack(path string) (map[string]*sequencer.DrumSampleBuffer, error)
 		samples[sampleName] = sampleBuffer
 		return err
 	}
-	
 
 	err := filepath.WalkDir(path, visit)
 	return samples, err

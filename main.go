@@ -4,15 +4,14 @@ import (
 	"flag"
 	"fmt"
 	"log"
-	"time"
 
-	"github.com/blosse/dumdrum/sequencer"
 	"github.com/blosse/dumdrum/samples"
-	"github.com/gopxl/beep/speaker"
+	"github.com/blosse/dumdrum/sequencer"
 )
 
 var bpmFlag = flag.Int("bpm", 120, "Set BPM")
 var patternFlag = flag.String("pattern", "basic_rock", "Select drum pattern")
+var swingFlag = flag.Int("swing", 0, "Set swing (0-100)")
 
 func main() {
 	// Make oompa-oompa noises here
@@ -26,17 +25,17 @@ func main() {
 		log.Fatal(err)
 	}
 	seq := sequencer.InitSequenceFromPattern(pattern, sampleMap)
-
-	sampleRate := sampleMap["Kick"].Buffer.Format().SampleRate
-	speaker.Init(sampleRate, sampleRate.N(time.Second / 20))
-
 	bpm := *bpmFlag
-	ticker := time.NewTicker(time.Second * 60 / time.Duration(bpm * 4)) // Two steps per beat
-	defer ticker.Stop()
-	fmt.Printf("Playing at %d bpm...\n", bpm)
-	for range ticker.C {
-		speaker.Play(seq.GetStepSamples(seq.CurrentStep))
-		// Increment current seq step here
-		seq.UpdateStep()
+	swing := float32(*swingFlag / 100)
+	sampleRate := sampleMap["Kick"].Buffer.Format().SampleRate
+	params := sequencer.PlaybackParams{
+		Seq: seq,
+		Bpm: bpm,
+		Swing: swing,
+		SampleRate: sampleRate,
 	}
+		 
+	go sequencer.Playback(&params, &seq)
+	fmt.Println("Hit enter to stop.")
+	fmt.Scanln()
 }

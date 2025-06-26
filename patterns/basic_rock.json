@@ -1,14 +1,22 @@
 {
   "Name": "basic_rock",
-  "Length": 8,
+  "Length": 16,
   "Steps": {
-    "1": { "SamplesNames": ["Kick"] },
-    "3": { "SamplesNames": ["Snare"] },
-    "5": { "SamplesNames": ["Kick"] },
-    "7": { "SamplesNames": ["Snare"] },
-    "2": { "SamplesNames": ["HiHat"] },
-    "4": { "SamplesNames": ["HiHat"] },
-    "6": { "SamplesNames": ["HiHat"] },
-    "8": { "SamplesNames": ["HiHat", "Kick"] }
+    "1": { "SamplesNames": ["Kick", "HiHat"] },
+    "2": { "SamplesNames": [] },
+    "3": { "SamplesNames": ["HiHat"] },
+    "4": { "SamplesNames": [] },
+    "5": { "SamplesNames": ["Snare", "HiHat"] },
+    "6": { "SamplesNames": [] },
+    "7": { "SamplesNames": ["HiHat"] },
+    "8": { "SamplesNames": [] },
+    "9": { "SamplesNames": ["Kick", "HiHat"] },
+    "10": { "SamplesNames": [] },
+    "11": { "SamplesNames": ["HiHat"] },
+    "12": { "SamplesNames": [] },
+    "13": { "SamplesNames": ["Snare", "HiHat"] },
+    "14": { "SamplesNames": [] },
+    "15": { "SamplesNames": ["HiHat"] },
+    "16": { "SamplesNames": [] }
   }
 }
